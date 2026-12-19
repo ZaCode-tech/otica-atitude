@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ótica Atitude — Visão, estilo e personalidade em Nova Iguaçu</title>
+<meta name="description" content="Ótica Atitude no Centro de Nova Iguaçu/RJ: armações, óculos de sol e cuidado com a visão. 7 anos de excelência. R. Dom Walmor, 203 - Lj A. Seg a sex 9h–18h, sáb 9h–13h.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ótica Atitude — Nova Iguaçu">
+<meta property="og:description" content="Visão, estilo e personalidade em um só lugar. Armações, óculos de sol e cuidado com a visão no Centro de Nova Iguaçu.">
+<meta property="og:image" content="assets/hero.webp">
+<meta name="theme-color" content="#0E1B33">
+<link rel="icon" href="assets/armacao-laranja.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#F7F0E4; --creme2:#EFE2CC; --papel:#FDF9F1;
+  --marinho:#0E1B33; --marinho2:#16263F; --marinho3:#1E3355;
+  --laranja:#D9531E; --laranja2:#E85D26; --ambar:#E8A33D;
+  --tinta:#1B2432; --tinta-suave:#4A5468;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sombra:0 24px 60px -18px rgba(14,27,51,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'Manrope',sans-serif;color:var(--tinta);background:var(--creme);
+  overflow-x:clip;-webkit-font-smoothing:antialiased;line-height:1.55}
+img{display:block;user-select:none;-webkit-user-drag:none}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--laranja);color:#fff}
+:focus-visible{outline:3px solid var(--laranja2);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.display{font-family:'Sora',sans-serif;line-height:1.04;letter-spacing:-.02em}
+
+/* ---------- grain ---------- */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  animation:grain 9s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
+
+/* ---------- preloader cortina ---------- */
+#preloader{position:fixed;inset:0;z-index:300;background:var(--marinho);color:var(--creme);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  transition:transform .85s var(--ease);border-radius:0 0 50% 50%/0 0 6vh 6vh}
+#preloader.done{transform:translateY(-105%)}
+#preloader .pre-nome{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(1.6rem,6vw,3rem);
+  letter-spacing:.14em;text-indent:.14em;text-align:center}
+#preloader .pre-nome span{display:inline-block;opacity:0;transform:translateY(24px) rotate(4deg);
+  animation:preIn .6s var(--ease) forwards}
+#preloader .pre-nome .destaque{color:var(--laranja2)}
+@keyframes preIn{to{opacity:1;transform:none}}
+#preloader .pre-barra{width:min(220px,60vw);height:3px;background:rgba(247,240,228,.18);border-radius:99px;overflow:hidden}
+#preloader .pre-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ambar),var(--laranja2));
+  border-radius:99px;animation:preBar 1s var(--ease) forwards}
+@keyframes preBar{to{width:100%}}
+
+/* ---------- nav glass ---------- */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;
+  width:min(1120px,calc(100% - 28px));display:flex;align-items:center;gap:18px;
+  padding:10px 12px 10px 22px;border-radius:99px;
+  background:rgba(253,249,241,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.65);box-shadow:0 14px 40px -14px rgba(14,27,51,.35)}
+nav .marca{font-family:'Sora',sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:.02em;white-space:nowrap}
+nav .marca em{font-style:normal;color:var(--laranja)}
+nav .links{display:flex;gap:4px;margin-left:auto}
+nav .links a{padding:8px 14px;border-radius:99px;font-weight:700;font-size:.92rem;color:var(--tinta-suave);
+  transition:color .25s,background .25s}
+nav .links a:hover{color:var(--marinho);background:rgba(232,163,61,.18)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;border-radius:99px;cursor:pointer;
+  position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s;will-change:transform}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-wa{background:linear-gradient(135deg,var(--laranja2),var(--laranja));color:#fff;
+  padding:13px 24px;box-shadow:0 14px 30px -10px rgba(217,83,30,.65)}
+.btn-wa:hover{box-shadow:0 20px 38px -10px rgba(217,83,30,.75)}
+.btn-ghost{padding:13px 24px;color:var(--marinho);border:2px solid rgba(14,27,51,.22);background:rgba(253,249,241,.5)}
+.btn-ghost:hover{border-color:var(--marinho)}
+nav .btn-wa{padding:10px 20px;font-size:.94rem}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;
+  transform:scale(0);animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;
+  padding:130px clamp(20px,5vw,64px) 70px;overflow:hidden}
+.aurora{position:absolute;inset:0;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){width:52vw;height:52vw;left:-14vw;top:-22vw;background:radial-gradient(circle,#F5C877,transparent 65%);animation:flutua 16s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:44vw;height:44vw;right:-12vw;top:6vh;background:radial-gradient(circle,#F09A5E,transparent 65%);animation:flutua 20s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){width:36vw;height:36vw;left:30vw;bottom:-24vw;background:radial-gradient(circle,#B9CBE8,transparent 65%);opacity:.4;animation:flutua 24s ease-in-out infinite alternate}
+@keyframes flutua{from{transform:translate(0,0) scale(1)}to{transform:translate(4vw,3vh) scale(1.12)}}
+#particulas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-palavra{position:absolute;left:50%;top:9%;transform:translateX(-50%);z-index:0;
+  font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(5rem,19vw,17rem);letter-spacing:.01em;
+  color:transparent;-webkit-text-stroke:2px rgba(14,27,51,.13);white-space:nowrap;pointer-events:none;line-height:1}
+.hero-grade{position:relative;z-index:2;width:min(1240px,100%);margin:0 auto;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.82rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--laranja)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--laranja);border-radius:2px}
+.hero h1{font-size:clamp(2.7rem,6.2vw,5.1rem);font-weight:800;color:var(--marinho);margin:20px 0 22px}
+.hero h1 .linha{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .linha>span{display:inline-block;transform:translateY(115%);transition:transform 1s var(--ease)}
+body.pronto .hero h1 .linha>span{transform:none}
+body.pronto .hero h1 .linha:nth-child(2)>span{transition-delay:.12s}
+body.pronto .hero h1 .linha:nth-child(3)>span{transition-delay:.24s}
+.masking{background-image:url('assets/sol.webp');background-size:cover;background-position:center 38%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--tinta-suave);max-width:46ch;font-weight:600}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-info{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;font-weight:700;color:var(--tinta-suave);font-size:.95rem}
+.hero-info b{color:var(--marinho)}
+.fade-up{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+body.pronto .fade-up{opacity:1;transform:none}
+body.pronto .fade-up.d1{transition-delay:.35s} body.pronto .fade-up.d2{transition-delay:.5s}
+body.pronto .fade-up.d3{transition-delay:.65s}
+.hero-foto{position:relative;perspective:1100px}
+.hero-moldura{position:relative;border-radius:999px 999px 36px 36px;overflow:hidden;box-shadow:var(--sombra);
+  aspect-ratio:4/5;max-height:74svh;width:100%;transform-style:preserve-3d;will-change:transform}
+.hero-moldura img{width:100%;height:118%;object-fit:cover;object-position:72% center;will-change:transform}
+.hero-moldura::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -70px 90px -50px rgba(14,27,51,.45)}
+.chip-glass{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;
+  padding:14px 20px;border-radius:22px;color:var(--marinho);
+  background:rgba(253,249,241,.66);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 18px 40px -16px rgba(14,27,51,.45)}
+.chip-anos{left:-34px;bottom:12%}
+.chip-anos .num{font-family:'Sora',sans-serif;font-weight:800;font-size:2rem;color:var(--laranja);line-height:1}
+.chip-anos small{display:block;font-weight:800;font-size:.8rem;line-height:1.25;color:var(--tinta-suave)}
+.chip-local{right:-18px;top:9%;font-weight:800;font-size:.92rem}
+.chip-local .ponto{width:10px;height:10px;border-radius:50%;background:#2E9E5B;flex:none;
+  box-shadow:0 0 0 0 rgba(46,158,91,.5);animation:pulso 2.2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(46,158,91,0)}100%{box-shadow:0 0 0 0 rgba(46,158,91,0)}}
+.scroll-dica{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;
+  width:26px;height:42px;border:2px solid rgba(14,27,51,.35);border-radius:99px}
+.scroll-dica::after{content:"";position:absolute;left:50%;top:8px;width:5px;height:9px;margin-left:-2.5px;
+  border-radius:99px;background:var(--laranja);animation:desce 1.9s var(--ease) infinite}
+@keyframes desce{0%{transform:translateY(0);opacity:1}70%{transform:translateY(15px);opacity:0}100%{opacity:0}}
+
+/* ---------- marquee ---------- */
+.marquee{background:linear-gradient(90deg,var(--laranja),var(--laranja2) 45%,var(--ambar) 130%);
+  color:#fff;overflow:hidden;padding:16px 0;transform:rotate(-1.1deg) scale(1.02);position:relative;z-index:4;
+  box-shadow:0 18px 40px -18px rgba(217,83,30,.7)}
+.marquee-trilho{display:flex;width:max-content;animation:marquee 26s linear infinite}
+.marquee:hover .marquee-trilho{animation-play-state:paused}
+.marquee span{font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.18em;
+  text-transform:uppercase;padding-right:14px;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- seções / reveal ---------- */
+section{position:relative}
+.wrap{width:min(1240px,100% - clamp(40px,10vw,128px));margin:0 auto}
+.sec-head{max-width:760px}
+.sec-head h2{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;color:var(--marinho);margin:16px 0 14px}
+.sec-head p{color:var(--tinta-suave);font-weight:600;font-size:1.06rem;max-width:56ch}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+.reveal.visivel{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* ---------- horizontal / flip cards ---------- */
+.olhar{padding:clamp(80px,11vw,140px) 0 clamp(70px,9vw,110px)}
+.h-palco{position:relative;margin-top:clamp(36px,5vw,60px)}
+.h-trilho{display:flex;gap:clamp(18px,2.6vw,34px);padding:6px clamp(20px,5vw,64px) 26px;will-change:transform}
+.flip{flex:0 0 min(430px,82vw);height:min(560px,68svh);perspective:1400px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .9s var(--ease)}
+.flip.virado .flip-inner{transform:rotateY(180deg)}
+@media(hover:hover) and (pointer:fine){.flip:hover .flip-inner{transform:rotateY(180deg)}}
+.flip-face{position:absolute;inset:0;border-radius:34px;overflow:hidden;backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;box-shadow:var(--sombra)}
+.flip-frente img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.flip:hover .flip-frente img{transform:scale(1.07)}
+.flip-frente::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 42%,rgba(10,18,36,.78))}
+.flip-rotulo{position:absolute;left:28px;right:28px;bottom:26px;z-index:2;color:#fff}
+.flip-rotulo small{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.74rem;color:var(--ambar)}
+.flip-rotulo h3{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;margin-top:6px}
+.flip-verso{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(28px,4vw,44px);color:var(--creme);
+  background:linear-gradient(155deg,var(--marinho3),var(--marinho) 62%)}
+.flip-verso::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background:radial-gradient(420px 300px at 85% -10%,rgba(232,163,61,.4),transparent 65%)}
+.flip-verso h3{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;position:relative}
+.flip-verso p{margin:16px 0 30px;color:rgba(247,240,228,.82);font-weight:600;font-size:1.04rem;position:relative}
+.flip-verso .btn{align-self:flex-start;position:relative}
+.h-progresso{width:min(1240px,100% - clamp(40px,10vw,128px));margin:8px auto 0;height:4px;
+  background:rgba(14,27,51,.12);border-radius:99px;overflow:hidden}
+.h-progresso i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--ambar),var(--laranja2))}
+
+/* ---------- interior parallax ---------- */
+.interior{height:118svh;overflow:hidden}
+.interior .fundo{position:absolute;inset:-12% 0;will-change:transform}
+.interior .fundo img{width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+.interior::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(10,18,36,.55),transparent 55%),linear-gradient(0deg,rgba(10,18,36,.45),transparent 45%)}
+.interior-card{position:absolute;z-index:2;left:clamp(20px,6vw,84px);bottom:9svh;max-width:520px;
+  padding:clamp(28px,4vw,44px);border-radius:34px;color:var(--creme);
+  background:rgba(14,27,51,.42);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 30px 70px -24px rgba(0,0,0,.6)}
+.interior-card .anos{display:flex;align-items:baseline;gap:14px}
+.interior-card .anos b{font-family:'Sora',sans-serif;font-size:clamp(3.4rem,7vw,5.2rem);font-weight:800;
+  color:var(--ambar);line-height:1;font-variant-numeric:tabular-nums}
+.interior-card .anos span{font-weight:800;font-size:1.05rem;line-height:1.3}
+.interior-card p{margin-top:16px;color:rgba(247,240,228,.88);font-weight:600}
+.typewriter{margin-top:20px;font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(1.15rem,2.4vw,1.45rem)}
+.typewriter .palavra{color:var(--ambar)}
+.typewriter .cursor{display:inline-block;width:3px;height:1.05em;margin-left:3px;vertical-align:-.14em;
+  background:var(--laranja2);animation:pisca .85s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+
+/* ---------- detalhe escuro sticky ---------- */
+.detalhe{background:var(--marinho);color:var(--creme);padding:clamp(80px,11vw,140px) 0;overflow:hidden}
+.detalhe .aurora i:nth-child(1){background:radial-gradient(circle,rgba(232,163,61,.5),transparent 65%)}
+.detalhe .aurora i:nth-child(2){background:radial-gradient(circle,rgba(217,83,30,.45),transparent 65%)}
+.detalhe .aurora i:nth-child(3){background:radial-gradient(circle,rgba(30,51,85,.9),transparent 65%)}
+.detalhe .sec-head h2{color:var(--creme)}
+.detalhe .sec-head p{color:rgba(247,240,228,.72)}
+.detalhe-grade{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);
+  margin-top:clamp(40px,6vw,70px);align-items:start;position:relative;z-index:2}
+.detalhe-foto{position:sticky;top:110px;border-radius:36px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.75);
+  aspect-ratio:4/4.6}
+.detalhe-foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.detalhe-foto:hover img{transform:scale(1.05);filter:url(#liquido)}
+.detalhe-foto::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.capitulos{position:relative;padding-left:34px}
+.capitulos::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;border-radius:99px;
+  background:rgba(247,240,228,.14)}
+.capitulos .linha-scrub{position:absolute;left:8px;top:10px;width:3px;border-radius:99px;height:0;
+  background:linear-gradient(180deg,var(--ambar),var(--laranja2))}
+.capitulo{position:relative;padding:clamp(30px,4.5vw,52px) clamp(22px,3vw,36px);border-radius:28px;
+  margin-bottom:22px;transition:background .5s}
+.capitulo::before{content:"";position:absolute;left:-34px;top:52px;width:19px;height:19px;border-radius:50%;
+  background:var(--marinho);border:4px solid rgba(247,240,228,.3);transition:border-color .4s,background .4s}
+.capitulo.ativo::before{border-color:var(--ambar);background:var(--laranja)}
+.capitulo.ativo{background:radial-gradient(520px 320px at 30% 0%,rgba(232,163,61,.16),transparent 70%)}
+.capitulo small{font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:.74rem;color:var(--ambar)}
+.capitulo h3{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;margin:10px 0 12px}
+.capitulo p{color:rgba(247,240,228,.76);font-weight:600;max-width:44ch}
+.capitulo img{margin-top:22px;width:100%;height:210px;object-fit:cover;border-radius:22px;
+  box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
+
+/* ---------- loja ---------- */
+.loja{padding:clamp(80px,11vw,140px) 0}
+.loja-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,30px);
+  margin-top:clamp(38px,5vw,58px);perspective:1200px}
+.cartao{border-radius:32px;padding:clamp(26px,3.4vw,38px);position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(253,249,241,.45));
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.8);box-shadow:0 26px 55px -24px rgba(14,27,51,.4);
+  transform-style:preserve-3d;will-change:transform}
+.cartao::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none;
+  background:radial-gradient(380px 260px at 50% -10%,rgba(232,163,61,.35),transparent 70%)}
+.cartao:hover::before{opacity:1}
+.cartao .icone{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;margin-bottom:20px;
+  background:linear-gradient(140deg,var(--marinho2),var(--marinho));color:var(--ambar);
+  box-shadow:0 14px 28px -10px rgba(14,27,51,.6)}
+.cartao .icone svg{width:25px;height:25px}
+.cartao h3{font-size:1.32rem;font-weight:800;color:var(--marinho);margin-bottom:10px}
+.cartao p{color:var(--tinta-suave);font-weight:600}
+.cartao p b{color:var(--marinho)}
+.cartao .acao{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:800;color:var(--laranja)}
+.cartao .acao svg{width:17px;height:17px;transition:transform .3s var(--ease)}
+.cartao .acao:hover svg{transform:translateX(4px)}
+.horarios-lista{display:grid;gap:8px;margin-top:4px}
+.horarios-lista div{display:flex;justify-content:space-between;gap:14px;font-weight:700;color:var(--tinta-suave);
+  padding-bottom:8px;border-bottom:1px dashed rgba(14,27,51,.14)}
+.horarios-lista div:last-child{border-bottom:0;padding-bottom:0}
+.horarios-lista b{color:var(--marinho);font-variant-numeric:tabular-nums}
+.status-chip{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:9px 16px;border-radius:99px;
+  font-weight:800;font-size:.88rem;color:var(--marinho);background:var(--creme);
+  box-shadow:6px 6px 14px rgba(14,27,51,.14),-6px -6px 14px rgba(255,255,255,.9)}
+.status-chip .ponto{width:9px;height:9px;border-radius:50%;background:#9AA5B5}
+.status-chip.aberto .ponto{background:#2E9E5B;box-shadow:0 0 0 0 rgba(46,158,91,.5);animation:pulso 2.2s infinite}
+
+/* ---------- CTA final ---------- */
+.cta-final{margin:0 clamp(14px,3vw,36px);border-radius:clamp(30px,4vw,48px);overflow:hidden;text-align:center;
+  padding:clamp(70px,10vw,120px) 24px;color:#fff;position:relative;
+  background:linear-gradient(160deg,#F2B25C 0%,var(--ambar) 22%,var(--laranja2) 58%,#B23E12 100%);
+  box-shadow:0 40px 90px -34px rgba(217,83,30,.8)}
+.cta-final::before{content:"";position:absolute;inset:0;opacity:.35;
+  background:radial-gradient(700px 420px at 50% -12%,rgba(255,255,255,.65),transparent 65%)}
+.cta-final h2{position:relative;font-size:clamp(2.3rem,6vw,4.4rem);font-weight:800;max-width:16ch;margin:0 auto}
+.cta-final p{position:relative;margin:20px auto 36px;font-weight:700;font-size:1.08rem;
+  color:rgba(255,255,255,.92);max-width:52ch}
+.btn-branco{position:relative;background:#fff;color:var(--laranja);padding:17px 36px;font-size:1.05rem;
+  box-shadow:0 22px 44px -14px rgba(90,30,0,.55)}
+.btn-branco .ripple{background:rgba(217,83,30,.3)}
+.cta-final .mini{position:relative;margin-top:22px;font-weight:700;color:rgba(255,255,255,.85);font-size:.94rem}
+.cta-final .mini a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- footer ---------- */
+footer{background:var(--marinho);color:var(--creme);margin-top:clamp(70px,9vw,110px);
+  padding:clamp(64px,8vw,96px) 0 40px;overflow:hidden;position:relative}
+.footer-word{font-family:'Sora',sans-serif;font-weight:800;text-align:center;line-height:.95;
+  font-size:clamp(2.6rem,10.5vw,9.5rem);letter-spacing:.005em;white-space:nowrap;
+  background-image:url('assets/interior.webp');background-size:cover;background-position:center 62%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.footer-grade{display:flex;flex-wrap:wrap;gap:26px 60px;justify-content:space-between;align-items:flex-start;
+  margin-top:clamp(40px,6vw,64px);padding-top:36px;border-top:1px solid rgba(247,240,228,.14)}
+.footer-grade h4{font-family:'Sora',sans-serif;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ambar);margin-bottom:14px}
+.footer-grade p,.footer-grade a{color:rgba(247,240,228,.78);font-weight:600;display:block;margin-bottom:8px}
+.footer-grade a:hover{color:#fff}
+.footer-base{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;margin-top:44px;
+  color:rgba(247,240,228,.5);font-weight:600;font-size:.9rem}
+
+/* ---------- float WhatsApp ---------- */
+.float-wa{position:fixed;right:20px;bottom:20px;z-index:110;width:62px;height:62px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;overflow:hidden;
+  background:linear-gradient(140deg,#2FBF71,#1DA851);box-shadow:0 18px 38px -10px rgba(20,140,70,.7);
+  opacity:0;transform:translateY(24px) scale(.85);pointer-events:none;
+  transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.float-wa.mostrar{opacity:1;transform:none;pointer-events:auto}
+.float-wa svg{width:30px;height:30px;position:relative;z-index:1}
+.float-wa::after{content:"";position:absolute;inset:0;border-radius:50%;
+  box-shadow:0 0 0 0 rgba(47,191,113,.55);animation:pulso 2.4s infinite}
+
+/* ---------- responsivo ---------- */
+@media(max-width:900px){
+  nav .links{display:none}
+  nav .btn-wa{margin-left:auto}
+  .hero{padding-top:116px}
+  .hero-grade{grid-template-columns:1fr}
+  .hero-moldura{aspect-ratio:4/3.4;max-height:52svh;border-radius:220px 220px 32px 32px}
+  .chip-anos{left:12px;bottom:16px}
+  .chip-local{right:12px;top:14px}
+  .detalhe-grade{grid-template-columns:1fr}
+  .detalhe-foto{position:relative;top:0;aspect-ratio:4/3}
+  .loja-grade{grid-template-columns:1fr}
+  .interior{height:104svh}
+  .interior-card{left:16px;right:16px;bottom:6svh}
+  .scroll-dica{display:none}
+}
+@media(max-width:759px){
+  .h-palco{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;margin-left:-20px;margin-right:-20px}
+  .h-palco::-webkit-scrollbar{display:none}
+  .h-trilho{padding-left:20px;padding-right:20px}
+  .flip{scroll-snap-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.fade-up{opacity:1;transform:none}
+  .hero h1 .linha>span{transform:none}
+  #preloader{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquido"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n">
+    <animate attributeName="baseFrequency" dur="7s" values="0.012 0.02;0.02 0.012;0.012 0.02" repeatCount="indefinite"/>
+  </feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="14"/></filter>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div id="preloader" aria-hidden="true">
+  <div class="pre-nome" id="preNome">ÓTICA ATITUDE</div>
+  <div class="pre-barra"><i></i></div>
+</div>
+
+<nav aria-label="Navegação principal">
+  <a class="marca" href="#inicio">Ótica <em>Atitude</em></a>
+  <div class="links">
+    <a href="#olhar">Armações e sol</a>
+    <a href="#loja">A loja</a>
+    <a href="#visita">Visite</a>
+  </div>
+  <a class="btn btn-wa magnetico" href="https://wa.me/message/IAL4SRQ2WXMHH1" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="particulas" aria-hidden="true"></canvas>
+  <div class="hero-palavra" data-parallax="0.12" aria-hidden="true">ATITUDE</div>
+  <div class="hero-grade">
+    <div>
+      <span class="eyebrow fade-up">Centro · Nova Iguaçu — RJ</span>
+      <h1>
+        <span class="linha"><span>Visão, estilo</span></span>
+        <span class="linha"><span>e <span class="masking">personalidade</span></span></span>
+        <span class="linha"><span>em um só lugar.</span></span>
+      </h1>
+      <p class="sub fade-up d1">Armações, óculos de sol e cuidado com a visão no coração de Nova Iguaçu — com 7 anos de excelência.</p>
+      <div class="hero-ctas fade-up d2">
+        <a class="btn btn-wa magnetico" href="https://wa.me/message/IAL4SRQ2WXMHH1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+          Dúvidas e orçamentos
+        </a>
+        <a class="btn btn-ghost magnetico" href="https://instagram.com/oticaatitude1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+          @oticaatitude1
+        </a>
+      </div>
+      <div class="hero-info fade-up d3">
+        <span><b>Seg a sex</b> 9h–18h</span>
+        <span><b>Sábado</b> 9h–13h</span>
+        <span><b>R. Dom Walmor, 203</b> — Lj A</span>
+      </div>
+    </div>
+    <div class="hero-foto fade-up d1">
+      <div class="hero-moldura" id="heroMoldura">
+        <img src="assets/hero.webp" alt="Coleção de armações de óculos em acetato laranja, tartaruga, preto e metal dourado sob luz do sol" fetchpriority="high">
+      </div>
+      <div class="chip-glass chip-anos" data-parallax="-0.06">
+        <span class="num">7</span>
+        <span><small>anos de</small><small>excelência</small></span>
+      </div>
+      <div class="chip-glass chip-local" data-parallax="0.05">
+        <span class="ponto" aria-hidden="true"></span> Centro de Nova Iguaçu
+      </div>
+    </div>
+  </div>
+  <div class="scroll-dica" aria-hidden="true"></div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-trilho" id="marqueeTrilho"></div>
+</div>
+
+<section class="olhar" id="olhar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Na vitrine</span>
+      <h2 data-scramble>Escolha o seu olhar</h2>
+      <p>Do clássico ao marcante: armações e óculos de sol para cada rosto, cada rotina e cada atitude.</p>
+    </div>
+  </div>
+  <div class="h-palco" id="hPalco">
+    <div class="h-trilho" id="hTrilho">
+      <article class="flip reveal" tabindex="0" aria-label="Armações">
+        <div class="flip-inner">
+          <div class="flip-face flip-frente">
+            <img src="assets/armacao-laranja.webp" alt="Armação de óculos em acetato laranja em destaque" loading="lazy">
+            <div class="flip-rotulo"><small>Acetato · metal · clássico</small><h3>Armações</h3></div>
+          </div>
+          <div class="flip-face flip-verso">
+            <h3>Armações com presença</h3>
+            <p>Modelos para o seu rosto e o seu estilo, do discreto ao que chega antes de você. Chame no WhatsApp para dúvidas e orçamentos.</p>
+            <a class="btn btn-wa" href="https://wa.me/message/IAL4SRQ2WXMHH1" target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+      </article>
+      <article class="flip reveal d1" tabindex="0" aria-label="Óculos de sol">
+        <div class="flip-inner">
+          <div class="flip-face flip-frente">
+            <img src="assets/sol.webp" alt="Óculos de sol com armação âmbar e lentes degradê contra o pôr do sol" loading="lazy">
+            <div class="flip-rotulo"><small>Proteção com estilo</small><h3>Óculos de sol</h3></div>
+          </div>
+          <div class="flip-face flip-verso">
+            <h3>Sol na medida da atitude</h3>
+            <p>Óculos de sol para encarar o dia com estilo e personalidade. Veja as novidades no Instagram ou peça pelo WhatsApp.</p>
+            <a class="btn btn-wa" href="https://instagram.com/oticaatitude1" target="_blank" rel="noopener">Ver no Instagram</a>
+          </div>
+        </div>
+      </article>
+      <article class="flip reveal d2" tabindex="0" aria-label="Cuidado com a visão">
+        <div class="flip-inner">
+          <div class="flip-face flip-frente">
+            <img src="assets/detalhe.webp" alt="Detalhe macro de dobradiça dourada e lente de armação tartaruga" loading="lazy">
+            <div class="flip-rotulo"><small>Centro de cuidado</small><h3>Cuidado com a visão</h3></div>
+          </div>
+          <div class="flip-face flip-verso">
+            <h3>Sua visão em boas mãos</h3>
+            <p>Um centro de cuidado com a visão no Centro de Nova Iguaçu, há 7 anos atendendo a cidade. Tire suas dúvidas pelo WhatsApp.</p>
+            <a class="btn btn-wa" href="https://wa.me/message/IAL4SRQ2WXMHH1" target="_blank" rel="noopener">Falar com a loja</a>
+          </div>
+        </div>
+      </article>
+      <article class="flip reveal d3" tabindex="0" aria-label="Clássicos atemporais">
+        <div class="flip-inner">
+          <div class="flip-face flip-frente">
+            <img src="assets/armacoes-classicas.webp" alt="Armações clássicas tartaruga, preta e dourada sob luz natural" loading="lazy">
+            <div class="flip-rotulo"><small>Atemporal</small><h3>Clássicos</h3></div>
+          </div>
+          <div class="flip-face flip-verso">
+            <h3>Clássico nunca sai de cena</h3>
+            <p>Tartaruga, preto e dourado: os curingas que combinam com tudo. Passe na loja e experimente no rosto.</p>
+            <a class="btn btn-wa" href="#visita">Como chegar</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="h-progresso" aria-hidden="true"><i id="hBarra"></i></div>
+</section>
+
+<section class="interior" id="loja">
+  <div class="fundo" data-parallax-fundo><img src="assets/interior.webp" alt="Interior elegante de ótica com parede de armações em madeira e azul-marinho" loading="lazy"></div>
+  <div class="interior-card reveal">
+    <div class="anos"><b id="contadorAnos">0</b><span>anos de<br>excelência</span></div>
+    <p>Há sete anos no Centro de Nova Iguaçu, a Ótica Atitude une visão, estilo e personalidade em um só lugar.</p>
+    <div class="typewriter" aria-live="off">Visão com <span class="palavra" id="typePalavra"></span><span class="cursor" aria-hidden="true"></span></div>
+  </div>
+</section>
+
+<section class="detalhe">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">O detalhe importa</span>
+      <h2 data-scramble>Atitude se vê de perto</h2>
+      <p>É no acabamento, no encaixe e na escolha certa que um óculos vira parte de quem você é.</p>
+    </div>
+    <div class="detalhe-grade">
+      <div class="detalhe-foto reveal">
+        <img src="assets/detalhe.webp" alt="Macro de dobradiça dourada em armação de acetato tartaruga" loading="lazy">
+      </div>
+      <div class="capitulos" id="capitulos">
+        <div class="linha-scrub" id="linhaScrub" aria-hidden="true"></div>
+        <article class="capitulo reveal">
+          <small>01 · Estilo</small>
+          <h3>O seu rosto, a sua marca</h3>
+          <p>A armação certa muda a leitura do rosto inteiro. Na Atitude, você experimenta com calma até achar a que combina com você.</p>
+          <img src="assets/armacoes-classicas.webp" alt="Armações clássicas em tartaruga, preto e dourado" loading="lazy">
+        </article>
+        <article class="capitulo reveal">
+          <small>02 · Personalidade</small>
+          <h3>Do clássico ao marcante</h3>
+          <p>Acetato colorido, metal fino, tartaruga atemporal: a vitrine acompanha o seu momento, sem você precisar abrir mão de quem é.</p>
+          <img src="assets/armacao-laranja.webp" alt="Armação laranja em acetato em primeiro plano" loading="lazy">
+        </article>
+        <article class="capitulo reveal">
+          <small>03 · Atitude</small>
+          <h3>Enxergar bem, viver melhor</h3>
+          <p>Cuidado com a visão e presença no mesmo lugar, no Centro de Nova Iguaçu. Chame no WhatsApp e tire suas dúvidas.</p>
+          <img src="assets/sol.webp" alt="Óculos de sol âmbar contra o pôr do sol" loading="lazy" style="object-position:center 42%">
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="loja" id="visita">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Visite a loja</span>
+      <h2 data-scramble>Passe na Atitude</h2>
+      <p>No Centro de Nova Iguaçu, fácil de chegar e com atendimento pelo WhatsApp para dúvidas e orçamentos.</p>
+    </div>
+    <div class="loja-grade">
+      <article class="cartao tilt reveal">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 1 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></div>
+        <h3>Endereço</h3>
+        <p><b>R. Dom Walmor, 203 — Lj A</b><br>Centro, Nova Iguaçu — RJ</p>
+        <a class="acao" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%93tica%20Atitude%20R.%20Dom%20Walmor%2C%20203%20Centro%20Nova%20Igua%C3%A7u%20RJ" target="_blank" rel="noopener">Como chegar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+      </article>
+      <article class="cartao tilt reveal d1">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>Horários</h3>
+        <div class="horarios-lista">
+          <div><span>Segunda a sexta</span><b>9h – 18h</b></div>
+          <div><span>Sábado</span><b>9h – 13h</b></div>
+        </div>
+        <span class="status-chip" id="statusLoja"><span class="ponto" aria-hidden="true"></span><span id="statusTexto">Confira o horário</span></span>
+      </article>
+      <article class="cartao tilt reveal d2">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+        <h3>Contato</h3>
+        <p>Telefone e WhatsApp<br><b>(21) 97101-0253</b><br>Instagram <b>@oticaatitude1</b></p>
+        <a class="acao" href="https://instagram.com/oticaatitude1" target="_blank" rel="noopener">Seguir no Instagram
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final reveal">
+  <h2>Pronto para enxergar com atitude?</h2>
+  <p>Chame no WhatsApp para dúvidas e orçamentos, ou passe na loja no Centro de Nova Iguaçu.</p>
+  <a class="btn btn-branco magnetico" href="https://wa.me/message/IAL4SRQ2WXMHH1" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+    Chamar no WhatsApp
+  </a>
+  <div class="mini">Prefere ligar? <a href="tel:+5521971010253">(21) 97101-0253</a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-word" aria-hidden="true">ÓTICA ATITUDE</div>
+    <div class="footer-grade">
+      <div>
+        <h4>Loja</h4>
+        <p>R. Dom Walmor, 203 — Lj A<br>Centro, Nova Iguaçu — RJ</p>
+      </div>
+      <div>
+        <h4>Horários</h4>
+        <p>Segunda a sexta · 9h–18h<br>Sábado · 9h–13h</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="https://wa.me/message/IAL4SRQ2WXMHH1" target="_blank" rel="noopener">WhatsApp · (21) 97101-0253</a>
+        <a href="https://instagram.com/oticaatitude1" target="_blank" rel="noopener">Instagram · @oticaatitude1</a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Ótica Atitude — visão, estilo e personalidade em um só lugar.</span>
+      <span>Centro · Nova Iguaçu/RJ</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" id="floatWa" href="https://wa.me/message/IAL4SRQ2WXMHH1" target="_blank" rel="noopener" aria-label="Falar com a Ótica Atitude no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+</a>
+
+<script>
+(function(){
+"use strict";
+var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fino = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+var desktop = window.matchMedia("(min-width:760px)").matches;
+
+/* ---------- preloader ---------- */
+var preNome = document.getElementById("preNome");
+if(preNome){
+  var texto = preNome.textContent; preNome.textContent = "";
+  texto.split("").forEach(function(c,i){
+    var s = document.createElement("span");
+    s.textContent = c === " " ? "\u00A0" : c;
+    if(i >= 6) s.className = "destaque";
+    s.style.animationDelay = (i*0.045) + "s";
+    preNome.appendChild(s);
+  });
+}
+function liberar(){
+  document.body.classList.add("pronto");
+  var pre = document.getElementById("preloader");
+  if(pre){ pre.classList.add("done"); setTimeout(function(){ pre.remove(); }, 950); }
+}
+if(reduzido){ liberar(); }
+else{ window.addEventListener("load", function(){ setTimeout(liberar, 620); });
+  setTimeout(liberar, 2600); }
+
+/* ---------- marquee ---------- */
+var trilhoMq = document.getElementById("marqueeTrilho");
+if(trilhoMq){
+  var frase = "Armações • Óculos de sol • Cuidado com a visão • 7 anos de excelência • ";
+  var bloco = "";
+  for(var i=0;i<4;i++) bloco += "<span>" + frase + "</span>";
+  trilhoMq.innerHTML = bloco + bloco;
+}
+
+/* ---------- reveal ---------- */
+var ioReveal = new IntersectionObserver(function(entradas){
+  entradas.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add("visivel"); ioReveal.unobserve(e.target); }
+  });
+},{threshold:.14, rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".reveal").forEach(function(el){ ioReveal.observe(el); });
+
+/* ---------- scramble nos títulos ---------- */
+var GLIFOS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&/\\";
+function scramble(el){
+  var original = el.textContent, inicio = null, dur = 780;
+  function passo(t){
+    if(!inicio) inicio = t;
+    var p = Math.min((t-inicio)/dur, 1);
+    var revelados = Math.floor(p * original.length);
+    var saida = "";
+    for(var i=0;i<original.length;i++){
+      saida += (i < revelados || original[i] === " ") ? original[i]
+        : GLIFOS[Math.floor(Math.random()*GLIFOS.length)];
+    }
+    el.textContent = saida;
+    if(p < 1) requestAnimationFrame(passo); else el.textContent = original;
+  }
+  requestAnimationFrame(passo);
+}
+if(!reduzido){
+  var ioScr = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if(e.isIntersecting){ scramble(e.target); ioScr.unobserve(e.target); }
+    });
+  },{threshold:.6});
+  document.querySelectorAll("[data-scramble]").forEach(function(el){ ioScr.observe(el); });
+}
+
+/* ---------- contador 7 anos + typewriter ---------- */
+var contador = document.getElementById("contadorAnos");
+if(contador){
+  var ioCont = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if(!e.isIntersecting) return; ioCont.unobserve(e.target);
+      if(reduzido){ contador.textContent = "7"; return; }
+      var ini = null;
+      (function passo(t){
+        if(!ini) ini = t;
+        var p = Math.min((t-ini)/1250, 1);
+        contador.textContent = Math.round(7 * (1-Math.pow(1-p,3)));
+        if(p < 1) requestAnimationFrame(passo);
+      })(performance.now());
+    });
+  },{threshold:.5});
+  ioCont.observe(contador);
+}
+var typeEl = document.getElementById("typePalavra");
+if(typeEl){
+  var palavras = ["estilo.", "personalidade.", "atitude."], pi = 0, ci = 0, apagando = false, rodando = false;
+  function digitar(){
+    var palavra = palavras[pi];
+    ci += apagando ? -1 : 1;
+    typeEl.textContent = palavra.slice(0, ci);
+    var espera = apagando ? 42 : 88;
+    if(!apagando && ci === palavra.length){ espera = 1650; apagando = true; }
+    else if(apagando && ci === 0){ apagando = false; pi = (pi+1) % palavras.length; espera = 380; }
+    setTimeout(digitar, espera);
+  }
+  if(reduzido){ typeEl.textContent = "atitude."; }
+  else{
+    var ioType = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if(e.isIntersecting && !rodando){ rodando = true; digitar(); ioType.disconnect(); }
+      });
+    },{threshold:.4});
+    ioType.observe(typeEl);
+  }
+}
+
+/* ---------- horizontal: pin + scrub no desktop, swipe no celular ---------- */
+var secaoOlhar = document.getElementById("olhar");
+var palco = document.getElementById("hPalco");
+var trilho = document.getElementById("hTrilho");
+var barra = document.getElementById("hBarra");
+var hDist = 0, hAlvo = 0, hAtual = 0;
+function medirHorizontal(){
+  if(!trilho) return;
+  hDist = Math.max(0, trilho.scrollWidth - window.innerWidth + 40);
+  if(desktop && secaoOlhar){
+    secaoOlhar.style.height = (window.innerHeight + hDist) + "px";
+  }
+}
+if(desktop && secaoOlhar && !reduzido){
+  var sticky = document.createElement("div");
+  sticky.style.cssText = "position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:108px 0 26px";
+  while(secaoOlhar.firstChild) sticky.appendChild(secaoOlhar.firstChild);
+  secaoOlhar.appendChild(sticky);
+  secaoOlhar.style.padding = "0";
+}
+if(palco && !desktop){
+  palco.addEventListener("scroll", function(){
+    var max = palco.scrollWidth - palco.clientWidth;
+    if(barra) barra.style.width = (max > 0 ? (palco.scrollLeft/max)*100 : 0) + "%";
+  }, {passive:true});
+}
+
+/* ---------- capítulos ativos ---------- */
+var ioCap = new IntersectionObserver(function(entradas){
+  entradas.forEach(function(e){ e.target.classList.toggle("ativo", e.isIntersecting); });
+},{rootMargin:"-42% 0px -42% 0px"});
+document.querySelectorAll(".capitulo").forEach(function(el){ ioCap.observe(el); });
+
+/* ---------- loop de scroll: parallax, scrub, float ---------- */
+var parallaxEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+var heroImg = document.querySelector(".hero-moldura img");
+var fundoInterior = document.querySelector("[data-parallax-fundo]");
+var capitulos = document.getElementById("capitulos");
+var linhaScrub = document.getElementById("linhaScrub");
+var floatWa = document.getElementById("floatWa");
+var ticking = false;
+function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+function atualizar(){
+  ticking = false;
+  var vh = window.innerHeight, sy = window.scrollY;
+  if(!reduzido){
+    parallaxEls.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var desloc = (r.top + r.height/2 - vh/2) * parseFloat(el.dataset.parallax);
+      var base = el.classList.contains("hero-palavra") ? "translateX(-50%) " : "";
+      el.style.transform = base + "translateY(" + desloc.toFixed(1) + "px)";
+    });
+    if(heroImg){
+      var p = clamp01(sy / vh);
+      heroImg.style.transform = "translateY(" + (-p*11).toFixed(2) + "%) scale(1.02)";
+    }
+    if(fundoInterior){
+      var r2 = fundoInterior.parentElement.getBoundingClientRect();
+      var p2 = clamp01((vh - r2.top) / (vh + r2.height));
+      fundoInterior.style.transform = "translateY(" + ((p2-.5)*90).toFixed(1) + "px)";
+    }
+    if(desktop && secaoOlhar && trilho){
+      var r3 = secaoOlhar.getBoundingClientRect();
+      var total = secaoOlhar.offsetHeight - vh;
+      var p3 = total > 0 ? clamp01(-r3.top / total) : 0;
+      hAlvo = -p3 * hDist;
+      if(barra) barra.style.width = (p3*100) + "%";
+    }
+    if(capitulos && linhaScrub){
+      var r4 = capitulos.getBoundingClientRect();
+      var p4 = clamp01((vh*.62 - r4.top) / r4.height);
+      linhaScrub.style.height = (p4 * (r4.height - 20)) + "px";
+    }
+  }
+  if(floatWa) floatWa.classList.toggle("mostrar", sy > 520);
+}
+function pedirAtualizacao(){
+  if(!ticking){ ticking = true; requestAnimationFrame(atualizar); }
+}
+/* lerp do trilho horizontal */
+(function loopTrilho(){
+  if(desktop && trilho && !reduzido){
+    hAtual += (hAlvo - hAtual) * 0.09;
+    if(Math.abs(hAlvo - hAtual) < 0.05) hAtual = hAlvo;
+    trilho.style.transform = "translateX(" + hAtual.toFixed(1) + "px)";
+  }
+  requestAnimationFrame(loopTrilho);
+})();
+window.addEventListener("scroll", pedirAtualizacao, {passive:true});
+window.addEventListener("resize", function(){ medirHorizontal(); pedirAtualizacao(); });
+medirHorizontal(); atualizar();
+window.addEventListener("load", function(){ medirHorizontal(); atualizar(); });
+
+/* ---------- magnético + tilt ---------- */
+if(fino && !reduzido){
+  document.querySelectorAll(".magnetico").forEach(function(el){
+    el.addEventListener("pointermove", function(ev){
+      var r = el.getBoundingClientRect();
+      var x = (ev.clientX - r.left - r.width/2) / r.width;
+      var y = (ev.clientY - r.top - r.height/2) / r.height;
+      el.style.transform = "translate(" + (x*10).toFixed(1) + "px," + (y*8).toFixed(1) + "px)";
+    });
+    el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+  });
+  function aplicarTilt(el, max){
+    el.addEventListener("pointermove", function(ev){
+      var r = el.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - .5;
+      var y = (ev.clientY - r.top) / r.height - .5;
+      el.style.transform = "rotateY(" + (x*max).toFixed(2) + "deg) rotateX(" + (-y*max).toFixed(2) + "deg)";
+    });
+    el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+  }
+  document.querySelectorAll(".tilt").forEach(function(el){ aplicarTilt(el, 7); });
+  var moldura = document.getElementById("heroMoldura");
+  if(moldura) aplicarTilt(moldura, 5);
+}
+
+/* ---------- flip no toque/teclado ---------- */
+document.querySelectorAll(".flip").forEach(function(card){
+  card.addEventListener("click", function(ev){
+    if(ev.target.closest("a")) return;
+    card.classList.toggle("virado");
+  });
+  card.addEventListener("keydown", function(ev){
+    if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); card.classList.toggle("virado"); }
+  });
+});
+
+/* ---------- ripple ---------- */
+document.querySelectorAll(".btn, .float-wa").forEach(function(el){
+  el.addEventListener("click", function(ev){
+    var r = el.getBoundingClientRect();
+    var d = Math.max(r.width, r.height);
+    var s = document.createElement("span");
+    s.className = "ripple";
+    s.style.width = s.style.height = d + "px";
+    s.style.left = (ev.clientX - r.left - d/2) + "px";
+    s.style.top = (ev.clientY - r.top - d/2) + "px";
+    el.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 700);
+  });
+});
+
+/* ---------- partículas douradas no hero ---------- */
+var canvas = document.getElementById("particulas");
+if(canvas && !reduzido){
+  var ctx = canvas.getContext("2d"), pontos = [], visivel = true, W = 0, H = 0;
+  function dimensionar(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W*dpr; canvas.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function semear(){
+    pontos = [];
+    var n = Math.min(64, Math.floor(W/22));
+    for(var i=0;i<n;i++) pontos.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:.8+Math.random()*2.2, vy:-(.12+Math.random()*.35),
+      vx:(Math.random()-.5)*.16, fase:Math.random()*Math.PI*2,
+      cor:Math.random()>.45 ? "232,163,61" : "217,83,30"
+    });
+  }
+  dimensionar(); semear();
+  window.addEventListener("resize", function(){ dimensionar(); semear(); });
+  new IntersectionObserver(function(e){ visivel = e[0].isIntersecting; }).observe(canvas);
+  (function desenhar(t){
+    requestAnimationFrame(desenhar);
+    if(!visivel) return;
+    ctx.clearRect(0,0,W,H);
+    pontos.forEach(function(p){
+      p.y += p.vy; p.x += p.vx + Math.sin(t/1600 + p.fase)*.14;
+      if(p.y < -6){ p.y = H+6; p.x = Math.random()*W; }
+      if(p.x < -6) p.x = W+6; if(p.x > W+6) p.x = -6;
+      var alfa = .22 + .3*Math.abs(Math.sin(t/1300 + p.fase));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(" + p.cor + "," + alfa.toFixed(3) + ")";
+      ctx.fill();
+    });
+  })(0);
+}
+
+/* ---------- aberto agora (horário real da loja) ---------- */
+var chip = document.getElementById("statusLoja");
+var statusTexto = document.getElementById("statusTexto");
+if(chip && statusTexto){
+  try{
+    var agora = new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+    var dia = agora.getDay(), hora = agora.getHours() + agora.getMinutes()/60;
+    var aberto = false, fecha = "";
+    if(dia >= 1 && dia <= 5 && hora >= 9 && hora < 18){ aberto = true; fecha = "18h"; }
+    if(dia === 6 && hora >= 9 && hora < 13){ aberto = true; fecha = "13h"; }
+    if(aberto){
+      chip.classList.add("aberto");
+      statusTexto.textContent = "Aberto agora · fecha às " + fecha;
+    }else{
+      statusTexto.textContent = (dia === 0) ? "Fechado hoje · abre seg às 9h"
+        : (hora < 9 ? "Fechado agora · abre às 9h" : "Fechado agora · confira os horários");
+    }
+  }catch(e){ /* mantém texto padrão */ }
+}
+})();
+</script>
+</body>
+</html>
